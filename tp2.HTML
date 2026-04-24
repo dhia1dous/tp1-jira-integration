@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tâches — Espace Étudiant</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: Arial, sans-serif; background: #f4f4f4; padding: 2rem; color: #1a1a1a; }
+    h1 { font-size: 22px; font-weight: 500; margin-bottom: 1.5rem; }
+    h2 { font-size: 15px; font-weight: 500; margin: 2rem 0 0.75rem; padding-left: 10px; border-left: 3px solid #534AB7; }
+    .card { background: #fff; border: 0.5px solid #ddd; border-radius: 12px; overflow: hidden; margin-bottom: 1.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th { background: #f7f7f5; color: #666; font-weight: 500; font-size: 13px; padding: 10px 14px; text-align: left; border-bottom: 0.5px solid #e0e0e0; }
+    td { padding: 10px 14px; border-bottom: 0.5px solid #e0e0e0; vertical-align: middle; }
+    tr:last-child td { border-bottom: none; }
+    tr:hover td { background: #fafaf8; }
+    .badge { display: inline-block; font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 6px; }
+    .badge-t { background: #EEEDFE; color: #3C3489; }
+    .badge-st { background: #E1F5EE; color: #085041; }
+  </style>
+</head>
+<body>
+
+  <h1>Gestion des tâches — Espace étudiant</h1>
+
+  <h2>Tâches principales</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Tâche</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge badge-t">T01</span></td><td>Accéder à mon espace via mon email professionnel</td></tr>
+        <tr><td><span class="badge badge-t">T02</span></td><td>Soumettre mes propositions de projet</td></tr>
+        <tr><td><span class="badge badge-t">T03</span></td><td>Suivre mes comptes rendus</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <h2>Sous-tâches</h2>
+  <div class="card">
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Sous-tâche</th>
+          <th>Tâche parente</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="badge badge-st">T01-ST01</span></td><td>Créer un compte étudiant</td><td><span class="badge badge-t">T01</span></td></tr>
+        <tr><td><span class="badge badge-st">T01-ST02</span></td><td>Associer l'email professionnel au compte</td><td><span class="badge badge-t">T01</span></td></tr>
+        <tr><td><span class="badge badge-st">T01-ST03</span></td><td>Se connecter avec les identifiants</td><td><span class="badge badge-t">T01</span></td></tr>
+        <tr><td><span class="badge badge-st">T02-ST01</span></td><td>Rédiger la proposition de projet</td><td><span class="badge badge-t">T02</span></td></tr>
+        <tr><td><span class="badge badge-st">T02-ST02</span></td><td>Remplir le formulaire de soumission</td><td><span class="badge badge-t">T02</span></td></tr>
+        <tr><td><span class="badge badge-st">T02-ST03</span></td><td>Joindre les documents nécessaires</td><td><span class="badge badge-t">T02</span></td></tr>
+        <tr><td><span class="badge badge-st">T02-ST04</span></td><td>Valider et envoyer la proposition</td><td><span class="badge badge-t">T02</span></td></tr>
+        <tr><td><span class="badge badge-st">T03-ST01</span></td><td>Consulter l'historique des soumissions</td><td><span class="badge badge-t">T03</span></td></tr>
+        <tr><td><span class="badge badge-st">T03-ST02</span></td><td>Vérifier le statut des propositions</td><td><span class="badge badge-t">T03</span></td></tr>
+        <tr><td><span class="badge badge-st">T03-ST03</span></td><td>Recevoir les notifications de retour</td><td><span class="badge badge-t">T03</span></td></tr>
+        <tr><td><span class="badge badge-st">T03-ST04</span></td><td>Télécharger les comptes rendus validés</td><td><span class="badge badge-t">T03</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+</body>
+</html>

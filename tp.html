@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Portail Étudiant</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600&family=Syne:wght@600;700&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --purple-light: #EEEDFE;
+      --purple-mid:   #534AB7;
+      --purple-dark:  #3C3489;
+      --teal-light:   #E1F5EE;
+      --teal-mid:     #0F6E56;
+      --teal-text:    #085041;
+      --blue-light:   #E6F1FB;
+      --blue-mid:     #185FA5;
+      --amber-light:  #FAEEDA;
+      --amber-mid:    #854F0B;
+      --green-light:  #EAF3DE;
+      --green-mid:    #3B6D11;
+      --bg:           #F7F6F3;
+      --surface:      #FFFFFF;
+      --border:       rgba(0,0,0,0.08);
+      --text-primary: #1A1A1A;
+      --text-muted:   #6B6B6B;
+      --accent:       #534AB7;
+      --radius-sm:    8px;
+      --radius-md:    12px;
+      --radius-lg:    18px;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text-primary);
+      min-height: 100vh;
+      font-size: 15px;
+    }
+
+    /* ── Layout ── */
+    .layout { display: flex; min-height: 100vh; }
+
+    /* ── Sidebar ── */
+    .sidebar {
+      width: 240px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 1.5rem 1rem;
+      position: fixed;
+      top: 0; left: 0; bottom: 0;
+    }
+
+    .logo {
+      font-family: 'Syne', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--accent);
+      padding: 0 0.5rem 1.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.3px;
+    }
+
+    .nav-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--text-muted);
+      transition: background 0.15s, color 0.15s;
+      border: none;
+      background: none;
+      width: 100%;
+      text-align: left;
+      margin-bottom: 2px;
+    }
+
+    .nav-item:hover { background: var(--bg); color: var(--text-primary); }
+    .nav-item.active { background: var(--purple-light); color: var(--purple-mid); font-weight: 500; }
+
+    .nav-icon {
+      width: 18px; height: 18px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px;
+      flex-shrink: 0;
+    }
+
+    .sidebar-footer {
+      margin-top: auto;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border);
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 8px;
+    }
+
+    .avatar {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      background: var(--purple-light);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 600;
+      color: var(--purple-mid);
+      flex-shrink: 0;
+    }
+
+    .user-name { font-size: 13px; font-weight: 500; }
+    .user-email { font-size: 11px; color: var(--text-muted); }
+
+    /* ── Main ── */
+    .main {
+      margin-left: 240px;
+      flex: 1;
+      padding: 2rem;
+      max-width: calc(100% - 240px);
+    }
+
+    .page-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .page-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--text-primary);
+      margin-bottom: 4px;
+    }
+
+    .page-sub { font-size: 13px; color: var(--text-muted); }
+
+    /* ── Sections ── */
+    .section { display: none; }
+    .section.active { display: block; }
+
+    /* ── Stats ── */
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 14px;
+      margin-bottom: 1.75rem;
+    }
+
+    .stat-card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.1rem 1.25rem;
+    }
+
+    .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; letter-spacing: 0.3px; }
+    .stat-value { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; }
+    .stat-purple { color: var(--purple-mid); }
+    .stat-teal   { color: var(--teal-mid); }
+    .stat-blue   { color: var(--blue-mid); }
+
+    /* ── Cards ── */
+    .card {
+      background: var(--surface);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .card-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      color: var(--text-primary);
+    }
+
+    /* ── Project rows ── */
+    .project-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .project-row:last-child { border-bottom: none; }
+
+    .project-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .project-meta  { font-size: 12px; color: var(--text-muted); }
+
+    /* ── Badges ── */
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 500;
+      padding: 4px 10px;
+      border-radius: 100px;
+      white-space: nowrap;
+    }
+    .badge-valide   { background: var(--green-light); color: var(--green-mid); }
+    .badge-en-cours { background: var(--teal-light);  color: var(--teal-text); }
+    .badge-revision { background: var(--amber-light); color: var(--amber-mid); }
+    .badge-soumis   { background: var(--blue-light);  color: var(--blue-mid); }
+
+    /* ── Form ── */
+    .form-group { margin-bottom: 14px; }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      letter-spacing: 0.3px;
+      text-transform: uppercase;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    textarea,
+    select {
+      width: 100%;
+      padding: 9px 13px;
+      font-size: 14px;
+      font-family: 'DM Sans', sans-serif;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--bg);
+      color: var(--text-primary);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--purple-mid);
+      background: #fff;
+    }
+
+    textarea { min-height: 100px; resize: vertical; line-height: 1.6; }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 500;
+      font-family: 'DM Sans', sans-serif;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-primary);
+      transition: background 0.15s;
+    }
+    .btn:hover { background: var(--bg); }
+
+    .btn-primary {
+      background: var(--purple-mid);
+      border-color: var(--purple-mid);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--purple-dark); }
+
+    .btn-row {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* ── Alert ── */
+    .alert {
+      display: none;
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 1rem;
+      background: var(--teal-light);
+      color: var(--teal-mid);
+      border: 1px solid rgba(29,158,117,0.25);
+    }
+
+    /* ── Comptes rendus ── */
+    .cr-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .cr-row:last-child { border-bottom: none; }
+
+    .cr-date {
+      font-size: 11px;
+      color: var(--text-muted);
+      min-width: 88px;
+      padding-top: 2px;
+    }
+
+    .cr-content { flex: 1; }
+    .cr-title { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .cr-desc  { font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+
+    /* ── Responsive ── */
+    @media (max-width: 700px) {
+      .sidebar { display: none; }
+      .main { margin-left: 0; max-width: 100%; }
+      .stats { grid-template-columns: 1fr 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="logo">Portail Étudiant</div>
+
+    <button class="nav-item active" onclick="showSection('dashboard', this)">
+      <span class="nav-icon">⊞</span> Tableau de bord
+    </button>
+    <button class="nav-item" onclick="showSection('soumettre', this)">
+      <span class="nav-icon">＋</span> Soumettre un projet
+    </button>
+    <button class="nav-item" onclick="showSection('comptes-rendus', this)">
+      <span class="nav-icon">☰</span> Comptes rendus
+    </button>
+
+    <div class="sidebar-footer">
+      <div class="user-card">
+        <div class="avatar">AM</div>
+        <div>
+          <div class="user-name">Ahmed Mansouri</div>
+          <div class="user-email">a.mansouri@univ.edu.tn</div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main">
+
+    <!-- ── Dashboard ── -->
+    <div class="section active" id="dashboard">
+      <div class="page-header">
+        <div class="page-title">Tableau de bord</div>
+        <div class="page-sub">Bienvenue, Ahmed. Voici un aperçu de votre activité.</div>
+      </div>
+
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-label">Projets soumis</div>
+          <div class="stat-value stat-purple">3</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">En cours</div>
+          <div class="stat-value stat-teal">1</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Comptes rendus</div>
+          <div class="stat-value stat-blue">5</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Mes projets</div>
+
+        <div class="project-row">
+          <div>
+            <div class="project-title">Système de gestion de stock</div>
+            <div class="project-meta">Soumis le 02 avril 2026 · Encadrant : Dr. Ben Ali</div>
+          </div>
+          <span class="badge badge-valide">Validé</span>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="project-title">Application mobile de covoiturage</div>
+            <div class="project-meta">Soumis le 28 mars 2026 · Encadrant : Dr. Slimani</div>
+          </div>
+          <span class="badge badge-en-cours">En cours</span>
+        </div>
+
+        <div class="project-row">
+          <div>
+            <div class="project-title">Plateforme e-learning</div>
+            <div class="project-meta">Soumis le 15 mars 2026 · Encadrant : Dr. Chaabane</div>
+          </div>
+          <span class="badge badge-revision">Révision demandée</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Soumettre ── -->
+    <div class="section" id="soumettre">
+      <div class="page-header">
+        <div class="page-title">Nouvelle proposition de projet</div>
+        <div class="page-sub">Remplissez le formulaire ci-dessous pour soumettre votre sujet.</div>
+      </div>
+
+      <div class="card">
+        <div id="success-msg" class="alert">✓ Votre proposition a été soumise avec succès.</div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nom</label>
+            <input type="text" id="f-nom" value="Mansouri"/>
+          </div>
+          <div class="form-group">
+            <label>Prénom</label>
+            <input type="text" id="f-prenom" value="Ahmed"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Email universitaire</label>
+          <input type="email" id="f-email" value="a.mansouri@univ.edu.tn"/>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Spécialité</label>
+            <select id="f-spec">
+              <option>Génie logiciel</option>
+              <option>Réseaux &amp; Sécurité</option>
+              <option>Intelligence artificielle</option>
+              <option>Systèmes embarqués</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Encadrant souhaité</label>
+            <select id="f-enc">
+              <option>Dr. Ben Ali</option>
+              <option>Dr. Slimani</option>
+              <option>Dr. Chaabane</option>
+              <option>Dr. Toumi</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Titre du projet</label>
+          <input type="text" id="f-titre" placeholder="Ex : Système de détection d'intrusion par IA"/>
+        </div>
+
+        <div class="form-group">
+          <label>Description et objectifs</label>
+          <textarea id="f-desc" placeholder="Décrivez brièvement le projet, ses objectifs et les technologies envisagées..."></textarea>
+        </div>
+
+        <div class="btn-row">
+          <button class="btn" onclick="resetForm()">Annuler</button>
+          <button class="btn btn-primary" onclick="submitForm()">Soumettre</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Comptes rendus ── -->
+    <div class="section" id="comptes-rendus">
+      <div class="page-header">
+        <div class="page-title">Comptes rendus</div>
+        <div class="page-sub">Historique de vos réunions et retours d'encadrement.</div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Historique</div>
+
+        <div class="cr-row">
+          <div class="cr-date">08 avr. 2026</div>
+          <div class="cr-content">
+            <div class="cr-title">Suivi — Système de gestion de stock</div>
+            <div class="cr-desc">Avancement validé à 70 %. Prochaine étape : intégration de l'API de paiement.</div>
+          </div>
+          <span class="badge badge-valide">Approuvé</span>
+        </div>
+
+        <div class="cr-row">
+          <div class="cr-date">01 avr. 2026</div>
+          <div class="cr-content">
+            <div class="cr-title">Point intermédiaire — Application covoiturage</div>
+            <div class="cr-desc">Maquettes présentées. Modifications demandées sur le module de géolocalisation.</div>
+          </div>
+          <span class="badge badge-revision">Révision</span>
+        </div>
+
+        <div class="cr-row">
+          <div class="cr-date">22 mars 2026</div>
+          <div class="cr-content">
+            <div class="cr-title">Lancement — Plateforme e-learning</div>
+            <div class="cr-desc">Cahier des charges initial soumis et discuté avec l'encadrant.</div>
+          </div>
+          <span class="badge badge-soumis">Soumis</span>
+        </div>
+
+        <div class="cr-row">
+          <div class="cr-date">15 mars 2026</div>
+          <div class="cr-content">
+            <div class="cr-title">Présentation du sujet — Plateforme e-learning</div>
+            <div class="cr-desc">Première présentation du sujet. Accord de principe obtenu.</div>
+          </div>
+          <span class="badge badge-valide">Approuvé</span>
+        </div>
+
+        <div class="cr-row">
+          <div class="cr-date">05 mars 2026</div>
+          <div class="cr-content">
+            <div class="cr-title">Choix du thème — Gestion de stock</div>
+            <div class="cr-desc">Sélection du sujet de PFE et identification des besoins fonctionnels.</div>
+          </div>
+          <span class="badge badge-valide">Approuvé</span>
+        </div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function showSection(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    btn.classList.add('active');
+  }
+
+  function submitForm() {
+    const titre = document.getElementById('f-titre').value.trim();
+    const desc  = document.getElementById('f-desc').value.trim();
+    if (!titre || !desc) {
+      alert('Veuillez remplir le titre et la description.');
+      return;
+    }
+    const msg = document.getElementById('success-msg');
+    msg.style.display = 'block';
+    document.getElementById('f-titre').value = '';
+    document.getElementById('f-desc').value  = '';
+    setTimeout(() => msg.style.display = 'none', 4000);
+  }
+
+  function resetForm() {
+    document.getElementById('f-titre').value = '';
+    document.getElementById('f-desc').value  = '';
+    document.getElementById('success-msg').style.display = 'none';
+  }
+</script>
+
+</body>
+</html>
